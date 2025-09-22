@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soil and Crop Management System</title>
+   <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">Soil & Crop Management</div>
+            <button class="menu-toggle" id="menu-toggle">☰</button>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#" onclick="showPage('home')">Home</a></li>
+                    <li><a href="#" onclick="showPage('soils')">Soil Types</a></li>
+                    <li><a href="#" onclick="showPage('distributors')">Distributors</a></li>
+                    <li id="admin-nav" style="display: none;"><a href="#" onclick="showPage('admin-dashboard')">Admin</a></li>
+                    <li id="auth-nav">
+                        <a href="#" onclick="showPage('login')">Login</a>  
+                        <a href="#" onclick="showPage('register')">Register</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container main-content">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <h1>Welcome to Soil & Crop Management System</h1>
+            <p>This platform helps farmers and agricultural specialists understand soil types and find appropriate crops and distributors.</p>
+            
+            <div class="dashboard-cards">
+                <div class="card">
+                    <div class="card-header">Soil Information</div>
+                    <div class="card-body">
+                        <p>Learn about different soil types and their characteristics to determine which crops grow best.</p>
+                        <button class="btn" onclick="showPage('soils')">View Soil Details</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">Distributor Information</div>
+                    <div class="card-body">
+                        <p>Find crop and seed distributors specializing in different soil types.</p>
+                        <button class="btn" onclick="showPage('distributors')">View Distributors</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">Admin Portal</div>
+                    <div class="card-body">
+                        <p>Administrators can manage soil and distributor information.</p>
+                        <button class="btn" onclick="showPage('admin-login')">Admin Login</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Registration -->
+        <div id="register" class="page">
+            <div class="auth-forms">
+                <div class="form-container">
+                    <h2>User Registration</h2>
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label for="reg-name">Full Name</label>
+                            <input type="text" id="reg-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-email">Email</label>
+                            <input type="email" id="reg-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-password">Password</label>
+                            <input type="password" id="reg-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-block">Register</button>
+                    </form>
+                    <p style="margin-top: 1rem; text-align: center;">
+                        Already have an account? <a href="#" onclick="showPage('login')">Login here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Login -->
+        <div id="login" class="page">
+            <div class="auth-forms">
+                <div class="form-container">
+                    <h2>User Login</h2>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-block">Login</button>
+                    </form>
+                    <p style="margin-top: 1rem; text-align: center;">
+                        Don't have an account? <a href="#" onclick="showPage('register')">Register here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Login -->
+        <div id="admin-login" class="page">
+            <div class="auth-forms">
+                <div class="form-container">
+                    <h2>Admin Login</h2>
+                    <form id="admin-login-form">
+                        <div class="form-group">
+                            <label for="admin-email">Email</label>
+                            <input type="email" id="admin-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="admin-password">Password</label>
+                            <input type="password" id="admin-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-block">Login as Admin</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Soil Details -->
+        <div id="soils" class="page">
+            <h1>Soil Types and Characteristics</h1>
+            <p>Learn about different soil types and which crops grow best in each type.</p>
+            
+            <div class="soil-list" id="soil-list">
+                <!-- Soil items will be dynamically added here -->
+            </div>
+        </div>
+
+        <!-- Distributor Details -->
+        <div id="distributors" class="page">
+            <h1>Crop and Seed Distributors</h1>
+            <p>Find distributors specializing in crops for different soil types.</p>
+            
+            <div class="distributor-list" id="distributor-list">
+                <!-- Distributor items will be dynamically added here -->
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="admin-dashboard" class="page">
+            <h1>Admin Dashboard</h1>
+            
+            <div class="dashboard-cards">
+                <div class="card">
+                    <div class="card-header">Manage Soil Information</div>
+                    <div class="card-body">
+                        <p>Add, edit, or remove soil type information.</p>
+                        <button class="btn" onclick="showPage('admin-soil')">Manage Soils</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">Manage Distributors</div>
+                    <div class="card-body">
+                        <p>Add, edit, or remove distributor information.</p>
+                        <button class="btn" onclick="showPage('admin-distributor')">Manage Distributors</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Soil Management -->
+        <div id="admin-soil" class="page">
+            <h1>Manage Soil Information</h1>
+            
+            <div class="form-container">
+                <h2>Add New Soil Type</h2>
+                <form id="add-soil-form">
+                    <div class="form-group">
+                        <label for="soil-name">Soil Name</label>
+                        <input type="text" id="soil-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="soil-description">Description</label>
+                        <input type="text" id="soil-description" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="soil-crops">Suitable Crops</label>
+                        <input type="text" id="soil-crops" required>
+                    </div>
+                    <button type="submit" class="btn btn-block">Add Soil Type</button>
+                </form>
+            </div>
+            
+            <h2 style="margin-top: 2rem;">Existing Soil Types</h2>
+            <div id="admin-soil-list">
+                <!-- Admin soil list will be dynamically added here -->
+            </div>
+        </div>
+
+        <!-- Admin Distributor Management -->
+        <div id="admin-distributor" class="page">
+            <h1>Manage Distributor Information</h1>
+            
+            <div class="form-container">
+                <h2>Add New Distributor</h2>
+                <form id="add-distributor-form">
+                    <div class="form-group">
+                        <label for="distributor-name">Distributor Name</label>
+                        <input type="text" id="distributor-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="distributor-contact">Contact Information</label>
+                        <input type="text" id="distributor-contact" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="distributor-soils">Specialized Soils</label>
+                        <input type="text" id="distributor-soils" required>
+                    </div>
+                    <button type="submit" class="btn btn-block">Add Distributor</button>
+                </form>
+            </div>
+            
+            <h2 style="margin-top: 2rem;">Existing Distributors</h2>
+            <div id="admin-distributor-list">
+                <!-- Admin distributor list will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <footer>
+        <div class="container">
+            <p>Soil and Crop Management System &copy; 2023. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
